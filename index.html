@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilates Anatomy Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, studio-teacher clinical — a reference you reach for between clients
+   IDEA: the teacher's training binder: a plumb-line chart, tabbed muscle cards, a practice deck
+   PICTURE: a side-view figure on a plumb line that morphs between posture types, landmarks tappable
+   COLOUR and TYPE: warm linen ground, deep sage dominant, apricot accent for flags; Newsreader titles, Figtree body
+   LAYOUT: sticky nav + search; Observe = figure left / notes right; library grids; study deck in one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f0e9,#171a18);--card:light-dark(#fffdf9,#202421);--soft:light-dark(#e8efe9,#1f2a25);
+--ink:light-dark(#26231f,#ece7df);--mute:light-dark(#6b655d,#a7a198);--line:light-dark(#ddd5c9,#343a36);
+--sage:light-dark(#3d6656,#8fc0aa);--sage-ink:light-dark(#fff,#10201a);--apri:light-dark(#c8693a,#f0a479);
+--apri-soft:light-dark(#fbe9de,#3a2a20);--body:light-dark(#3a332d,#d8d0c4);--bodysoft:light-dark(#cfc4b6,#4a524d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:21px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--apri);outline-offset:2px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:auto;padding:10px max(4vw,14px);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.brand{font-family:Newsreader,serif;font-size:22px;white-space:nowrap}.brand i{color:var(--sage)}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+nav a{flex:none;padding:9px 14px;border-radius:99px;color:var(--mute);text-decoration:none;font-weight:500;min-height:40px}
+nav a[aria-current]{background:var(--sage);color:var(--sage-ink)}
+.srch{position:relative;flex:0 1 280px}
+.srch input{width:100%;font:16px Figtree,sans-serif;padding:9px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);min-height:42px}
+.res{position:absolute;top:48px;right:0;left:0;min-width:260px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px #0002;max-height:60vh;overflow:auto;display:none}
+.res.on{display:block}.res button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:none;padding:11px 14px;border-bottom:1px solid var(--line)}
+.res button:hover{background:var(--soft)}.res small{color:var(--mute)}
+main{max-width:1240px;margin:auto;padding:26px max(4vw,14px) 60px}
+section[hidden]{display:none}
+.lede{color:var(--mute);max-width:64ch;margin:8px 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:40px;font-size:15px}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip{display:inline-flex;align-items:center;border:1px solid color-mix(in srgb,var(--sage) 40%,transparent);background:var(--soft);color:var(--sage);border-radius:99px;padding:4px 11px;margin:3px 4px 3px 0;font-size:14px;font-weight:500}
+.chip:hover{background:var(--sage);color:var(--sage-ink)}
+.lbl{font-size:13px;font-weight:700;color:var(--mute);margin:14px 0 4px}
+.obs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}
+.figbox{background:var(--soft);border-radius:18px;padding:12px;position:sticky;top:80px}
+.figbox svg{width:100%;height:auto;max-height:62vh;display:block;margin:auto}
+.lm{cursor:pointer}.lm circle{transition:r .2s}
+.flag{border-radius:14px;padding:12px 14px;margin-top:10px}
+.flag.g{background:var(--card);border:1px solid var(--line)}.flag.r{background:var(--apri-soft)}
+.flag b{display:block;font-size:13px;color:var(--apri);margin-bottom:2px}.flag.g b{color:var(--sage)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tile{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-height:120px;display:flex;flex-direction:column;gap:6px}
+.tile:hover{border-color:var(--sage)}.tile small{color:var(--mute)}.tile .tag{font-size:13px;color:var(--sage);font-weight:600}
+.empty{color:var(--mute);padding:20px}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(520px,100%);background:var(--card);z-index:40;box-shadow:-20px 0 60px #0003;transform:translateX(105%);transition:transform .28s ease;overflow:auto;padding:22px 22px 40px}
+.drawer.on{transform:none}.scrim{position:fixed;inset:0;background:#0005;z-index:39;display:none}.scrim.on{display:block}
+.x{float:right;border:1px solid var(--line);background:var(--bg);border-radius:99px;width:44px;height:44px;font-size:20px}
+.drawer ul{padding-left:20px;margin:4px 0}.drawer li{margin:3px 0}
+dl{display:grid;grid-template-columns:7.5em 1fr;gap:6px 12px;margin:12px 0}dt{color:var(--mute);font-size:14px}dd{margin:0}
+.study{max-width:720px}
+.q{font-family:Newsreader,serif;font-size:22px;margin:6px 0 10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.opt{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;text-align:left;min-height:48px}
+.opt.ok{background:var(--soft);border-color:var(--sage)}.opt.no{background:var(--apri-soft);border-color:var(--apri)}
+.score{float:right;font-weight:600;color:var(--sage)}
+.flash{min-height:220px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer}
+.btn{border:0;background:var(--sage);color:var(--sage-ink);border-radius:99px;padding:10px 18px;min-height:44px;font-weight:600}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+@media(max-width:820px){.obs{grid-template-columns:1fr}.figbox{position:static}.figbox svg{max-height:52vh}}
+@media(max-width:600px){.opts{grid-template-columns:1fr}.srch{flex:1 1 100%}dl{grid-template-columns:1fr}dt{margin-top:6px}}
+@media(prefers-reduced-motion:reduce){.drawer{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand">Pilates <i>Anatomy</i> Atlas</div>
+  <nav id="nav">
+    <a href="#observe">Observe</a><a href="#muscles">Muscles</a><a href="#exercises">Exercises</a><a href="#study">Study</a>
+  </nav>
+  <div class="srch"><input id="q" type="search" placeholder="Search muscles, exercises, postures" aria-label="Search" autocomplete="off"><div class="res" id="res"></div></div>
+</div></header>
+
+<main>
+<section id="observe">
+  <h1>The plumb line, side view</h1>
+  <p class="lede">Pick a posture type to see the figure shift, then tap a landmark to see what to look for, what it may suggest, and which muscles and exercises to explore next.</p>
+  <div class="pills" id="ptypes"></div>
+  <div class="obs">
+    <div class="figbox"><svg id="fig" viewBox="0 0 240 440" role="img" aria-label="Side-view figure on a plumb line"></svg></div>
+    <div>
+      <div class="pills" id="segs"></div>
+      <div class="card" id="segcard"></div>
+      <div class="card" id="pcard" style="margin-top:12px"></div>
+    </div>
+  </div>
+  <p class="note">Client's right side shown; anterior is to the right. A postural screen is an observation, not a diagnosis — check what you see in movement and refer on when pain or symptoms are present.</p>
+</section>
+
+<section id="muscles" hidden>
+  <h1>Muscle cards</h1>
+  <p class="lede">Attachments, actions and what each muscle does in a Pilates class. Tap any card for cues, compensations and linked exercises.</p>
+  <div class="pills" id="mreg"></div>
+  <div class="grid" id="mgrid"></div>
+</section>
+
+<section id="exercises" hidden>
+  <h1>Exercise breakdowns</h1>
+  <p class="lede">Movement pattern, who does the work, what to watch for, and how to make it easier or harder.</p>
+  <div class="pills" id="eapp"></div>
+  <div class="grid" id="egrid"></div>
+</section>
+
+<section id="study" hidden>
+  <div class="study">
+  <h1>Study</h1>
+  <p class="lede">Practice only. Your score stays on this device.</p>
+  <div class="pills" id="smode"></div>
+  <div class="card" id="sbox"></div>
+  </div>
+</section>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-modal="true" role="dialog" aria-label="Details"><button class="x" id="dx" aria-label="Close">×</button><div id="dbody"></div></aside>
+
+<script>
+{
+const M=[
+{id:'ra',n:'Rectus abdominis',r:'Core',o:'Pubic crest and pubic symphysis',i:'Costal cartilages of ribs 5–7 and xiphoid process',a:['Flexes the trunk','Tilts the pelvis posteriorly','Supports intra-abdominal pressure'],p:'The main driver of curl-ups and roll-ups. Works hardest when the ribs move toward the pelvis.',c:'Doming or bulging along the midline under load; ribs popping up as the head lifts.',cue:'Slide the ribs toward the hip bones as you curl, keeping the belly wide and flat.'},
+{id:'eo',n:'External oblique',r:'Core',o:'External surfaces of ribs 5–12',i:'Linea alba, pubic tubercle and anterior iliac crest',a:['Both sides: flex the trunk','One side: side-bends to the same side','One side: rotates the trunk to the opposite side'],p:'Draws the lower ribs down and in; key for rotation (Saw, Criss-Cross) and anti-extension (plank).',c:'Ribs flaring in supine or overhead work; lumbar sagging in plank.',cue:'Knit the front ribs together as if closing a jacket.'},
+{id:'io',n:'Internal oblique',r:'Core',o:'Thoracolumbar fascia, anterior iliac crest, lateral inguinal ligament',i:'Lower borders of ribs 10–12, linea alba, pubic crest',a:['Both sides: flex the trunk','One side: side-bends to the same side','One side: rotates the trunk to the same side'],p:'Partners with the opposite external oblique in every rotation. Lower fibres help hold the pelvis steady.',c:'Rotation that comes from the hips shifting rather than the waist.',cue:'Turn from the waist, keeping both sit bones heavy.'},
+{id:'tva',n:'Transversus abdominis',r:'Core',o:'Inner surfaces of costal cartilages 7–12, thoracolumbar fascia, iliac crest, lateral inguinal ligament',i:'Linea alba and pubic crest',a:['Compresses the abdomen','Tensions the thoracolumbar fascia','Helps stiffen the trunk before limb movement'],p:'The deep "corset". Works with diaphragm and pelvic floor to manage pressure in all exercises.',c:'Belly pushing out on exhale or under load; breath-holding to brace.',cue:'Gently draw the low belly in and up, as if zipping tighter trousers — without gripping.'},
+{id:'dia',n:'Diaphragm',r:'Core',o:'Xiphoid process, inner lower six costal cartilages, lumbar vertebrae L1–L3 (crura)',i:'Central tendon',a:['Main muscle of inhalation','Helps regulate trunk pressure'],p:'Lateral (rib) breathing keeps abdominal support while the diaphragm still moves.',c:'Upper-chest and neck breathing; shoulders rising on inhale.',cue:'Breathe wide into the sides and back of the ribs.'},
+{id:'pf',n:'Pelvic floor (levator ani)',r:'Core',o:'Back of the pubis, fascia of obturator internus, ischial spine',i:'Perineal body, anococcygeal body, coccyx',a:['Supports the pelvic organs','Helps with continence','Co-activates with deep abdominals'],p:'Bottom of the pressure system. Light engagement on exhale, full release on inhale.',c:'Constant gripping, or bearing down during effort.',cue:'Lift gently from sit bone to sit bone on the exhale, then let it go.'},
+{id:'es',n:'Erector spinae',r:'Back',o:'Sacrum, iliac crest, lumbar and lower thoracic spinous processes',i:'Ribs, vertebral processes, mastoid process',a:['Extends the spine','One side: side-bends to the same side','Controls forward bending eccentrically'],p:'Drives Swan and Swimming; lengthens in Spine Stretch and Roll Down.',c:'Extension that hinges at one lumbar level instead of spreading along the spine.',cue:'Lengthen the crown forward first, then lift the breastbone.'},
+{id:'mf',n:'Multifidus',r:'Back',o:'Sacrum, PSIS, transverse/mamillary processes of vertebrae',i:'Spinous processes 2–4 levels above',a:['Segmental extension and stiffness','Rotates to the opposite side'],p:'Fine control of each segment — think slow articulation in Bridge and Swimming.',c:'Spine moving as one block; jerky or skipped segments.',cue:'Peel one vertebra at a time, like a string of pearls.'},
+{id:'ql',n:'Quadratus lumborum',r:'Back',o:'Posterior iliac crest and iliolumbar ligament',i:'12th rib and transverse processes L1–L4',a:['Side-bends the trunk','Hikes the hip','Stabilises the 12th rib during breathing'],p:'Stabilises the waist in side-lying work; stretches in Mermaid.',c:'Hip hiking when lifting a leg; collapsed waist in side kicks.',cue:'Keep space under the bottom waist, as if a small tunnel stays open.'},
+{id:'ip',n:'Iliopsoas',r:'Hip',o:'Psoas: T12–L5 bodies and transverse processes. Iliacus: iliac fossa',i:'Lesser trochanter of the femur',a:['Flexes the hip','Psoas helps stiffen the lumbar spine'],p:'Holds the legs in the Hundred and Teaser; often takes over roll-ups.',c:'Feet lifting and lumbar arching in roll-ups; anterior pelvic tilt in standing.',cue:'Let the belly lift the trunk; the legs stay long and heavy.'},
+{id:'rf',n:'Rectus femoris',r:'Hip',o:'Anterior inferior iliac spine and above the acetabulum',i:'Tibial tuberosity via the patellar ligament',a:['Extends the knee','Flexes the hip'],p:'Two-joint quad: works in Footwork, stretches in kneeling lunges and Swan-type positions.',c:'Pelvis tipping forward when the knee bends in prone or kneeling.',cue:'Keep the pubic bone heavy as the heel draws toward the seat.'},
+{id:'gmax',n:'Gluteus maximus',r:'Hip',o:'Posterior ilium, sacrum, coccyx, sacrotuberous ligament',i:'Gluteal tuberosity and iliotibial tract',a:['Extends the hip','Externally rotates the hip','Upper fibres abduct'],p:'Main hip extensor in Bridge, Swimming and Footwork.',c:'Hamstrings cramping or lumbar arching instead of hip extension.',cue:'Press the floor away through the heels and lift from the back of the hips.'},
+{id:'gmed',n:'Gluteus medius',r:'Hip',o:'Outer ilium between anterior and posterior gluteal lines',i:'Lateral greater trochanter',a:['Abducts the hip','Front fibres internally rotate, back fibres externally rotate','Keeps the pelvis level in single-leg stance'],p:'Side Kick, Clam, single-leg standing. Pelvic stability for every leg exercise.',c:'Hip dropping on the free side; TFL or QL taking over the lift.',cue:'Reach the leg long before you lift it.'},
+{id:'pir',n:'Piriformis and deep rotators',r:'Hip',o:'Front of the sacrum (piriformis)',i:'Top of the greater trochanter',a:['Externally rotates the extended hip','Abducts the flexed hip'],p:'Creates the Pilates stance (slight turnout) and controls the femur in the socket.',c:'Over-gripping turnout from the feet rather than the hips.',cue:'Spiral the thighs out from the top, heels together, toes a fist apart.'},
+{id:'ham',n:'Hamstrings',r:'Hip',o:'Ischial tuberosity (biceps femoris short head: linea aspera)',i:'Fibular head (biceps femoris); medial tibia (semitendinosus, semimembranosus)',a:['Flex the knee','Extend the hip','Tilt the pelvis posteriorly'],p:'Lengthen in Spine Stretch, Saw and Roll-Up; work in Bridge.',c:'Rounded lumbar spine when sitting tall; cramping in Bridge.',cue:'Sit forward of the sit bones; bend the knees if the spine can’t stay tall.'},
+{id:'add',n:'Adductors',r:'Hip',o:'Pubic body and inferior ramus, ischial ramus and tuberosity',i:'Linea aspera and adductor tubercle of the femur',a:['Adduct the hip','Assist hip flexion (front) or extension (adductor magnus)'],p:'Inner-thigh connection in Pilates stance, ring squeezes and Footwork.',c:'Knees falling apart in Bridge.',cue:'Zip the inner thighs together from the knees up.'},
+{id:'tfl',n:'Tensor fasciae latae',r:'Hip',o:'ASIS and anterior iliac crest',i:'Iliotibial band to Gerdy’s tubercle',a:['Flexes the hip','Abducts the hip','Internally rotates the hip'],p:'Helps abduction but often dominates side-lying work.',c:'Leg rolling forward and toes turning down during side leg lifts.',cue:'Keep the kneecap facing forward and the leg slightly behind the hip.'},
+{id:'gas',n:'Gastrocnemius',r:'Foot & ankle',o:'Medial and lateral femoral condyles',i:'Calcaneus via the Achilles tendon',a:['Plantarflexes the ankle','Flexes the knee'],p:'Works in Footwork rises; stretches in heel lowers with straight knees.',c:'Knees hyperextending to reach the heel lower.',cue:'Lower the heels with a soft, long knee.'},
+{id:'sol',n:'Soleus',r:'Foot & ankle',o:'Posterior fibular head and upper fibula, soleal line of the tibia',i:'Calcaneus via the Achilles tendon',a:['Plantarflexes the ankle (strongest with knee bent)'],p:'Bent-knee rises and running-type Footwork.',c:'Heels collapsing quickly on the eccentric phase.',cue:'Lower the heels on a slow count.'},
+{id:'tant',n:'Tibialis anterior',r:'Foot & ankle',o:'Lateral condyle and upper lateral shaft of the tibia',i:'Medial cuneiform and base of 1st metatarsal',a:['Dorsiflexes the ankle','Inverts the foot'],p:'Flexed-foot positions and controlled heel lowers.',c:'Toes clawing instead of the ankle flexing.',cue:'Lift the top of the foot toward the shin, toes long.'},
+{id:'tpost',n:'Tibialis posterior',r:'Foot & ankle',o:'Interosseous membrane, posterior tibia and fibula',i:'Navicular tuberosity, cuneiforms, bases of metatarsals 2–4',a:['Inverts the foot','Plantarflexes the ankle','Supports the medial arch'],p:'Keeps the arch lifted in Footwork and standing work.',c:'Ankles rolling in (pronating) during rises.',cue:'Keep weight across the big-toe ball as the heels rise.'},
+{id:'fhl',n:'Flexor hallucis longus',r:'Foot & ankle',o:'Lower two-thirds of the posterior fibula',i:'Base of the distal phalanx of the big toe',a:['Flexes the big toe','Assists ankle plantarflexion','Helps support the inner arch during push-off'],p:'Prehensile and toes-on-bar Footwork; relevé balance.',c:'Gripping the toes instead of a long, pointed foot.',cue:'Point through the long line of the foot, not curled toes.'},
+{id:'sa',n:'Serratus anterior',r:'Shoulder',o:'Outer surfaces of ribs 1–8 or 9',i:'Anterior medial border of the scapula',a:['Protracts the scapula','Upwardly rotates the scapula','Holds the scapula against the ribs'],p:'Essential in plank, Leg Pull Front and any weight on the hands.',c:'Winging scapulae; chest sinking between the arms.',cue:'Push the floor away and widen across the upper back.'},
+{id:'lt',n:'Lower trapezius',r:'Shoulder',o:'Spinous processes T4–T12',i:'Root of the spine of the scapula',a:['Depresses the scapula','Upwardly rotates the scapula'],p:'Anchors the shoulder blades in Swan and Swimming.',c:'Shoulders creeping to the ears as the arms lift.',cue:'Slide the shoulder blades into your back pockets.'},
+{id:'ut',n:'Upper trapezius',r:'Shoulder',o:'Occipital bone and nuchal ligament',i:'Lateral third of the clavicle',a:['Elevates the scapula','Upwardly rotates the scapula','Extends and side-bends the neck'],p:'Often overworks in Hundred and arm work; needed for overhead reach.',c:'Shrugging under effort; neck tension in curl-ups.',cue:'Keep the neck long and the collarbones wide.'},
+{id:'lat',n:'Latissimus dorsi',r:'Shoulder',o:'Spinous processes T7–L5, thoracolumbar fascia, iliac crest, lower ribs',i:'Intertubercular groove of the humerus',a:['Extends the shoulder','Adducts the shoulder','Internally rotates the shoulder'],p:'Arm presses in the Hundred and Reformer rowing; stretches in Mermaid.',c:'Ribs flaring when the arms go overhead.',cue:'Reach the arms down long as if pressing water.'},
+{id:'rh',n:'Rhomboids',r:'Shoulder',o:'Spinous processes C7–T5',i:'Medial border of the scapula',a:['Retracts the scapula','Downwardly rotates the scapula'],p:'Rowing series and prone arm work.',c:'Over-squeezing the shoulder blades together.',cue:'Draw the blades gently toward the spine, not down and pinched.'},
+{id:'pm',n:'Pectoralis minor',r:'Shoulder',o:'Ribs 3–5',i:'Coracoid process of the scapula',a:['Tilts the scapula anteriorly','Depresses and protracts the scapula'],p:'Often short in rounded-shoulder posture; opened in chest stretches.',c:'Front of shoulder dipping forward; arms rolling in.',cue:'Broaden the collarbones without pushing the ribs forward.'},
+{id:'dnf',n:'Deep neck flexors',r:'Neck',o:'Bodies and transverse processes of cervical and upper thoracic vertebrae',i:'Anterior cervical vertebrae and base of the occiput',a:['Flex the upper and lower neck','Produce the nod','Stabilise the cervical spine'],p:'Initiate every curl: nod before you lift.',c:'Chin poking forward; strain in the front of the neck.',cue:'Nod as if holding a peach under the chin.'},
+{id:'scm',n:'Sternocleidomastoid',r:'Neck',o:'Manubrium and medial clavicle',i:'Mastoid process',a:['Both sides: flex the neck','One side: side-bends to the same side, rotates to the opposite side'],p:'Dominates when the deep neck flexors fatigue in head-up work.',c:'Visible cords in the neck in the Hundred.',cue:'Rest the head before the neck strains.'}
+];
+const E=[
+{id:'hundred',n:'The Hundred',app:'Mat',pat:'Supine trunk flexion hold with breathing',pr:['ra','eo','io','tva'],st:['dnf','ip','lat','dia'],sx:[],cp:['Chin jutting; neck straining','Abdominal doming','Low back lifting as legs lower','Shoulders shrugging with arm pumps'],rg:['Head down on the mat','Feet down or legs in tabletop','Legs higher toward the ceiling'],pg:['Legs lower toward 45°','Add a ring between the ankles'],care:'Loaded trunk flexion is often avoided or modified for clients with osteoporosis/osteopenia. Keep the head down for neck symptoms.'},
+{id:'rollup',n:'Roll Up',app:'Mat',pat:'Sequential spinal flexion against gravity',pr:['ra','eo','io'],st:['tva','dnf'],sx:['ham','es'],cp:['Momentum or throwing the arms','Feet lifting; hip flexors pulling','Spine moving as a flat block'],rg:['Bent knees, hands behind thighs','Roll Down only (half range)','Strap around the feet'],pg:['Arms overhead throughout','Slower count, legs together'],care:'Same flexion precaution as the Hundred.'},
+{id:'single',n:'Single Leg Stretch',app:'Mat',pat:'Trunk flexion hold with alternating hip flexion/extension',pr:['ra','eo','io','tva'],st:['ip','dnf'],sx:[],cp:['Pelvis rocking side to side','Leg drops too low for control','Pulling on the knee'],rg:['Head down','Extended leg higher','Slower switches'],pg:['Lower extended leg','Double Leg Stretch'],care:'Modify head-up work for neck or bone-density concerns.'},
+{id:'circles',n:'One Leg Circle',app:'Mat',pat:'Hip circumduction with stable pelvis',pr:['ip','rf','add','gmed'],st:['tva','eo','io'],sx:['ham'],cp:['Pelvis rocking','Circle size exceeds control','Bottom leg lifting'],rg:['Bend the bottom knee','Smaller circles','Bend the working knee'],pg:['Larger circles','Add a pause at the top'],care:'Reduce range with hip pain or a snapping hip.'},
+{id:'spine',n:'Spine Stretch Forward',app:'Mat',pat:'Seated sequential spinal flexion',pr:['ra','tva'],st:['es','mf'],sx:['es','ham'],cp:['Hinging from the hips only','Sitting back on the sacrum','Shoulders rounding without spinal flexion'],rg:['Sit on a cushion or box','Bend the knees','Hands on the mat'],pg:['Arms reach at shoulder height','Add a deeper scoop on exhale'],care:'Gentle range for osteoporosis; avoid deep loaded flexion.'},
+{id:'saw',n:'The Saw',app:'Mat',pat:'Seated rotation with flexion',pr:['eo','io','es'],st:['tva','mf'],sx:['ham','lat','ql'],cp:['Hips shifting off the mat','Collapsing before rotating','Reaching with the arm only'],rg:['Sit on a cushion','Bend the knees','Smaller rotation, no forward reach'],pg:['Deeper reach with three pulses','Slower return to tall'],care:'Combine rotation and flexion cautiously for osteoporosis.'},
+{id:'swan',n:'Swan',app:'Mat',pat:'Prone spinal extension',pr:['es','mf','lt'],st:['gmax','tva','ham'],sx:['ra','ip'],cp:['Lumbar hinge at one level','Shoulders shrugging','Cranking the neck back','Gripping the glutes hard'],rg:['Forearms down (sphinx)','Small lift: breastbone only','Pillow under the belly'],pg:['Swan Dive rocking','Arms lift off the mat'],care:'Keep range small for extension-sensitive backs.'},
+{id:'swim',n:'Swimming',app:'Mat',pat:'Prone extension with alternating limbs',pr:['es','mf','gmax','lt'],st:['tva','gmed','ham'],sx:[],cp:['Head throwing back','Pelvis rotating','Lumbar arching to lift legs'],rg:['Opposite arm and leg slowly','Quadruped bird-dog'],pg:['Faster tempo with steady trunk','Longer sets'],care:'Same as Swan.'},
+{id:'bridge',n:'Shoulder Bridge',app:'Mat',pat:'Hip extension with spinal articulation',pr:['gmax','ham'],st:['mf','tva','add','gmed'],sx:['ip','rf'],cp:['Ribs flaring; lumbar over-arching','Knees splaying','Hamstrings cramping','Weight pressing into the neck'],rg:['Pelvic tilts only','Small range on both feet'],pg:['Single-leg bridge','Leg kicks from bridge'],care:'Keep weight on the shoulders, not the neck.'},
+{id:'sidekick',n:'Side Kick',app:'Mat',pat:'Side-lying hip flexion/extension with trunk stability',pr:['gmed','ip','gmax'],st:['ql','eo','io','tva'],sx:['ham'],cp:['Pelvis rolling back','Waist sinking','Swing driven by the low back'],rg:['Bend the bottom knee','Head on the arm','Smaller swing'],pg:['Top hand off the mat','Add circles or bicycle'],care:'Shorten range with hip pain.'},
+{id:'clam',n:'Clam',app:'Mat',pat:'Side-lying hip external rotation',pr:['gmed','pir','gmax'],st:['ql','tva'],sx:[],cp:['Pelvis rolling back','Feet separating','Lifting too high'],rg:['Smaller range','Back against a wall'],pg:['Band above knees','Feet lifted'],care:'Generally well tolerated.'},
+{id:'plank',n:'Leg Pull Front (plank)',app:'Mat',pat:'Prone anti-extension hold',pr:['sa','ra','tva','eo','io'],st:['gmax','lt'],sx:['gas'],cp:['Lumbar sagging','Scapulae winging','Hips piking up'],rg:['Knees down','Forearm plank','Hands on a box'],pg:['Leg lifts','Longer holds'],care:'Use forearms or a raised surface for wrist pain.'},
+{id:'teaser',n:'Teaser',app:'Mat',pat:'V-sit balance: trunk and hip flexion',pr:['ra','eo','io','ip','rf'],st:['tva','dnf'],sx:[],cp:['Momentum','Chest collapsing','Low back losing support'],rg:['One leg down','Bent knees','Hands behind thighs'],pg:['Arms overhead','From full roll-back'],care:'Flexion precaution as above.'},
+{id:'mermaid',n:'Mermaid',app:'Mat',pat:'Seated lateral flexion',pr:['eo','io','ql'],st:['tva'],sx:['ql','lat','io'],cp:['Bottom hip lifting','Twisting forward','Shoulder shrugging'],rg:['Sit on a cushion','Cross-legged seat'],pg:['Add a rotation','Reformer Mermaid'],care:'Gentle range.'},
+{id:'foot',n:'Footwork',app:'Reformer',pat:'Supine closed-chain squat pattern',pr:['rf','gmax','ham','gas','sol'],st:['tva','tpost','fhl','add'],sx:[],cp:['Knees locking into hyperextension','Ankles rolling in or out','Pelvis tucking','Heels dropping uncontrolled'],rg:['Headrest up','Smaller range','Adjust springs for control'],pg:['Single leg','Heel lowers and prances','Tendon stretch'],care:'Watch knee hyperextension; stop short of lock-out.'}
+];
+const P=[
+{id:'ideal',n:'Reference',d:'Plumb line passes through the ear lobe, shoulder, greater trochanter, slightly in front of the knee and slightly in front of the ankle bone.',sh:[],lg:[],tr:[],
+pt:{head:[113,50],ear:[110,58],c7:[100,92],sh:[110,104],ut:[94,128],lt:[96,166],lum:[103,200],psis:[94,224],asis:[126,226],hip:[110,240],knee:[114,322],ank:[106,400]}},
+{id:'kl',n:'Kyphosis-lordosis',d:'Head forward, upper back rounded, lumbar curve deepened, pelvis tipped anteriorly, knees may hyperextend.',sh:['ip','rf','es','pm'],lg:['eo','ra','lt','rh'],tr:['bridge','circles','plank','spine'],
+pt:{head:[126,58],ear:[122,64],c7:[102,96],sh:[116,108],ut:[86,132],lt:[92,168],lum:[110,202],psis:[94,216],asis:[126,236],hip:[110,240],knee:[107,322],ank:[106,400]}},
+{id:'sway',n:'Sway back',d:'Pelvis shifted forward of the line, trunk leaning back, long rounded upper back, head forward, knees often hyperextended.',sh:['ham','io'],lg:['ip','eo','es','lt'],tr:['swim','plank','sidekick','foot'],
+pt:{head:[126,56],ear:[122,62],c7:[104,96],sh:[104,108],ut:[86,134],lt:[90,170],lum:[104,204],psis:[102,230],asis:[134,226],hip:[122,242],knee:[107,322],ank:[106,400]}},
+{id:'flat',n:'Flat back',d:'Lumbar curve reduced, pelvis tipped posteriorly, upper back may be slightly forward, knees can be slightly bent.',sh:['ham','ra'],lg:['ip','es'],tr:['swan','swim','circles','saw'],
+pt:{head:[120,52],ear:[117,60],c7:[104,94],sh:[113,106],ut:[99,128],lt:[100,166],lum:[100,200],psis:[96,232],asis:[126,220],hip:[110,240],knee:[117,322],ank:[106,400]}},
+{id:'fh',n:'Forward head',d:'Ear sits in front of the shoulder; upper neck extended, lower neck flexed; often with rounded shoulders.',sh:['ut','scm','pm'],lg:['dnf','lt','rh'],tr:['swan','swim','hundred'],
+pt:{head:[130,58],ear:[126,64],c7:[106,96],sh:[116,106],ut:[92,130],lt:[96,166],lum:[103,200],psis:[94,224],asis:[126,226],hip:[110,240],knee:[114,322],ank:[106,400]}}
+];
+const S=[
+{id:'head',n:'Head',k:'ear',lm:'Ear lobe (external auditory meatus)',g:'The ear lobe sits on the plumb line, over the shoulder.',r:'Ear forward of the shoulder: forward head. Check whether the chin lifts (upper neck extension).',m:['dnf','scm','ut'],e:['hundred','swan']},
+{id:'cerv',n:'Cervical spine',k:'c7',lm:'C7 spinous process and curve of the neck',g:'A gentle forward curve; the line passes through the vertebral bodies.',r:'Sharp crease at the base of the skull, or a hump at C7. Compare head position in sitting.',m:['dnf','scm','ut'],e:['swan','swim']},
+{id:'shld',n:'Shoulder',k:'sh',lm:'Acromion process',g:'The acromion sits on the line; arm hangs by the side of the trunk.',r:'Acromion forward of the line: rounded shoulders, possible anterior scapular tilt.',m:['pm','lt','sa','rh'],e:['swan','plank']},
+{id:'thor',n:'Thoracic spine',k:'ut',lm:'Curve of the upper and mid back',g:'A gentle backward curve, roughly evenly distributed.',r:'Increased rounding (kyphosis) or a flat upper back. Note whether it changes when the client breathes or reaches.',m:['es','lt','ra'],e:['swan','spine','saw']},
+{id:'lumb',n:'Lumbar spine',k:'lum',lm:'Curve of the low back',g:'A moderate forward curve that sits over the pelvis.',r:'Deep curve (lordosis) or flattened curve. Check whether it changes in supine — structural or habitual?',m:['es','mf','ra','eo','ip'],e:['bridge','swan','plank']},
+{id:'pelv',n:'Pelvis',k:'asis',lm:'ASIS and PSIS (front and back pelvic bones)',g:'ASIS and pubic symphysis in one vertical plane; ASIS and PSIS roughly level.',r:'ASIS well below PSIS: anterior tilt. ASIS above: posterior tilt. Pelvis forward of the line: sway.',m:['ip','ham','ra','eo','es'],e:['bridge','circles']},
+{id:'hip',n:'Hip',k:'hip',lm:'Greater trochanter',g:'The trochanter sits on the line; thigh roughly upright beneath the pelvis.',r:'Trochanter forward of the line with the trunk leaning back suggests sway. Check hip extension range separately.',m:['ip','gmax','ham','rf'],e:['bridge','sidekick','swim']},
+{id:'knee',n:'Knee',k:'knee',lm:'Lateral knee joint line',g:'The line falls slightly in front of the knee joint axis.',r:'Knee behind the line: hyperextension. Well in front: knees held bent.',m:['ham','gas','rf'],e:['foot']},
+{id:'ank',n:'Ankle',k:'ank',lm:'Lateral malleolus (outer ankle bone)',g:'The line falls slightly in front of the outer ankle bone.',r:'Weight shifted to heels or forefoot changes everything above — check the feet first.',m:['sol','gas','tant','tpost'],e:['foot']}
+];
+const byM=Object.fromEntries(M.map(x=>[x.id,x])),byE=Object.fromEntries(E.map(x=>[x.id,x]));
+const $=s=>document.querySelector(s);
+let store={};try{store=JSON.parse(localStorage.getItem('pa-atlas')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('pa-atlas',JSON.stringify(store))}catch(e){}};
+const chipM=id=>byM[id]?`<button class="chip" data-m="${id}">${byM[id].n}</button>`:'';
+const chipE=id=>byE[id]?`<button class="chip" data-e="${id}">${byE[id].n}</button>`:'';
+const list=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+
+/* ---------- figure ---------- */
+let cur=JSON.parse(JSON.stringify(P[0].pt)),pi=0,si=4,anim;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function cr(ps,closed){let d=`M${ps[0][0]},${ps[0][1]}`;const n=ps.length,g=i=>closed?ps[(i+n)%n]:ps[Math.max(0,Math.min(n-1,i))];
+ for(let i=0;i<(closed?n:n-1);i++){const p0=g(i-1),p1=g(i),p2=g(i+1),p3=g(i+2);
+ d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`}
+ return d+(closed?'Z':'')}
+function draw(){const p=cur,seg=S[si],sel=p[seg.k];
+ const torso=[[p.c7[0]+2,p.c7[1]],[p.ut[0]-4,p.ut[1]],[p.lt[0]-4,p.lt[1]],[p.lum[0]-4,p.lum[1]],[p.psis[0]-4,p.psis[1]+6],[p.hip[0]+4,p.hip[1]+12],[p.asis[0]+4,p.asis[1]+2],[p.lum[0]+30,p.lum[1]-4],[p.lt[0]+38,p.lt[1]-2],[p.ut[0]+38,p.ut[1]+6],[p.c7[0]+22,p.c7[1]+8]];
+ const spine=cr([[p.psis[0]+4,p.psis[1]],p.lum,p.lt,p.ut,p.c7]);
+ const lms=S.map((s,i)=>{const q=p[s.k];const on=i===si;return `<g class="lm" data-s="${i}" tabindex="0" role="button" aria-label="${s.n}"><circle cx="${q[0]}" cy="${q[1]}" r="14" fill="transparent"/><circle cx="${q[0]}" cy="${q[1]}" r="${on?7:4.5}" fill="${on?'var(--apri)':'var(--bg)'}" stroke="${on?'var(--bg)':'var(--body)'}" stroke-width="2"/></g>`}).join('');
+ const lx=sel[0]>150?sel[0]-14:sel[0]+16,anchor=sel[0]>150?'end':'start';
+ $('#fig').innerHTML=`
+ <line x1="20" y1="412" x2="220" y2="412" stroke="var(--line)" stroke-width="2"/>
+ <line x1="110" y1="18" x2="110" y2="412" stroke="var(--sage)" stroke-width="1.5" stroke-dasharray="5 5"/>
+ <text x="114" y="26" font-size="11" fill="var(--sage)" font-family="Figtree">Plumb line</text>
+ <path d="${cr(torso,true)}" fill="var(--bodysoft)"/>
+ <path d="M${p.hip[0]},${p.hip[1]} L${p.knee[0]},${p.knee[1]} L${p.ank[0]},${p.ank[1]}" stroke="var(--bodysoft)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+ <path d="M${p.ank[0]-12},${p.ank[1]+10} L${p.ank[0]+38},${p.ank[1]+10}" stroke="var(--bodysoft)" stroke-width="10" stroke-linecap="round"/>
+ <path d="M${p.c7[0]+8},${p.c7[1]+4} L${p.ear[0]-2},${p.ear[1]+6}" stroke="var(--bodysoft)" stroke-width="18" stroke-linecap="round"/>
+ <circle cx="${p.head[0]}" cy="${p.head[1]}" r="23" fill="var(--bodysoft)"/>
+ <path d="M${p.sh[0]},${p.sh[1]} L${p.sh[0]+3},${p.sh[1]+62} L${p.sh[0]+9},${p.sh[1]+118}" stroke="var(--body)" stroke-opacity=".35" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+ <path d="${spine}" stroke="var(--body)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+ <path d="M${p.hip[0]},${p.hip[1]} L${p.knee[0]},${p.knee[1]} L${p.ank[0]},${p.ank[1]}" stroke="var(--body)" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+ <line x1="${p.psis[0]}" y1="${p.psis[1]}" x2="${p.asis[0]}" y2="${p.asis[1]}" stroke="var(--body)" stroke-width="6" stroke-linecap="round"/>
+ <line x1="${sel[0]}" y1="${sel[1]}" x2="110" y2="${sel[1]}" stroke="var(--apri)" stroke-width="1.5"/>
+ ${lms}
+ <text x="${lx}" y="${sel[1]-10}" text-anchor="${anchor}" font-size="12" font-weight="600" fill="var(--apri)" font-family="Figtree" paint-order="stroke" stroke="var(--soft)" stroke-width="4">${seg.n}</text>`;}
+function morph(to){cancelAnimationFrame(anim);const from=JSON.parse(JSON.stringify(cur)),t0=performance.now(),D=reduce?0:650;
+ const step=t=>{const k=D?Math.min(1,(t-t0)/D):1,e=k<.5?2*k*k:1-(-2*k+2)**2/2;
+ for(const key in to)cur[key]=[from[key][0]+(to[key][0]-from[key][0])*e,from[key][1]+(to[key][1]-from[key][1])*e];
+ draw();if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
+function renderObs(){
+ $('#ptypes').innerHTML=P.map((x,i)=>`<button class="pill" data-p="${i}" aria-pressed="${i===pi}">${x.n}</button>`).join('');
+ $('#segs').innerHTML=S.map((x,i)=>`<button class="pill" data-s="${i}" aria-pressed="${i===si}">${x.n}</button>`).join('');
+ const s=S[si],p=P[pi];
+ $('#segcard').innerHTML=`<h2>${s.n}</h2><div class="lbl">Landmark</div><div>${s.lm}</div>
+ <div class="flag g"><b>Reference</b>${s.g}</div><div class="flag r"><b>Look closer</b>${s.r}</div>
+ <div class="lbl">Muscles to consider</div><div>${s.m.map(chipM).join('')}</div>
+ <div class="lbl">Try in motion</div><div>${s.e.map(chipE).join('')}</div>`;
+ $('#pcard').innerHTML=`<h3>${p.n}</h3><p style="margin:6px 0 0">${p.d}</p>`+(p.sh.length?`
+ <div class="lbl">Often described as short / stiff</div><div>${p.sh.map(chipM).join('')}</div>
+ <div class="lbl">Often described as long / underactive</div><div>${p.lg.map(chipM).join('')}</div>
+ <div class="lbl">Exercises to explore</div><div>${p.tr.map(chipE).join('')}</div>
+ <p class="note" style="margin-top:10px">Classic textbook patterns. Treat them as hypotheses to test, not conclusions.</p>`:'');
+ draw()}
+
+/* ---------- library ---------- */
+let mr='All',ea='All';
+const regs=['All',...new Set(M.map(x=>x.r))],apps=['All','Mat','Reformer'];
+function renderM(){$('#mreg').innerHTML=regs.map(r=>`<button class="pill" data-mr="${r}" aria-pressed="${r===mr}">${r}</button>`).join('');
+ const l=M.filter(x=>mr==='All'||x.r===mr);
+ $('#mgrid').innerHTML=l.map(x=>`<button class="tile" data-m="${x.id}"><span class="tag">${x.r}</span><h3>${x.n}</h3><small>${x.a.join(' · ')}</small></button>`).join('')}
+function renderE(){$('#eapp').innerHTML=apps.map(r=>`<button class="pill" data-ea="${r}" aria-pressed="${r===ea}">${r}</button>`).join('');
+ const l=E.filter(x=>ea==='All'||x.app===ea);
+ $('#egrid').innerHTML=l.map(x=>`<button class="tile" data-e="${x.id}"><span class="tag">${x.app}</span><h3>${x.n}</h3><small>${x.pat}</small></button>`).join('')}
+function openM(id){const m=byM[id];const ex=E.filter(e=>[...e.pr,...e.st,...e.sx].includes(id));
+ const inP=P.filter(p=>p.sh.includes(id)||p.lg.includes(id));
+ openD(`<span class="tag" style="color:var(--sage);font-weight:600">${m.r}</span><h2 style="margin-top:4px">${m.n}</h2>
+ <dl><dt>Origin</dt><dd>${m.o}</dd><dt>Insertion</dt><dd>${m.i}</dd><dt>Actions</dt><dd>${list(m.a)}</dd></dl>
+ <div class="flag g"><b>In Pilates</b>${m.p}</div><div class="flag r"><b>Watch for</b>${m.c}</div>
+ <div class="flag g"><b>Cue</b>“${m.cue}”</div>
+ ${ex.length?`<div class="lbl">Appears in</div><div>${ex.map(e=>chipE(e.id)).join('')}</div>`:''}
+ ${inP.length?`<div class="lbl">Posture patterns</div><div>${inP.map(p=>`<button class="chip" data-p2="${P.indexOf(p)}">${p.n}</button>`).join('')}</div>`:''}`)}
+function openE(id){const e=byE[id];
+ openD(`<span class="tag" style="color:var(--sage);font-weight:600">${e.app}</span><h2 style="margin-top:4px">${e.n}</h2><p style="color:var(--mute)">${e.pat}</p>
+ <div class="lbl">Prime movers</div><div>${e.pr.map(chipM).join('')}</div>
+ <div class="lbl">Stabilisers</div><div>${e.st.map(chipM).join('')}</div>
+ ${e.sx.length?`<div class="lbl">Lengthens</div><div>${e.sx.map(chipM).join('')}</div>`:''}
+ <div class="flag r"><b>Common compensations</b>${list(e.cp)}</div>
+ <div class="flag g"><b>Make it easier</b>${list(e.rg)}</div>
+ <div class="flag g"><b>Make it harder</b>${list(e.pg)}</div>
+ <div class="lbl">Precautions</div><div>${e.care}</div>`)}
+let lastFocus;
+function openD(h){lastFocus=document.activeElement;$('#dbody').innerHTML=h;$('#drawer').classList.add('on');$('#scrim').classList.add('on');$('#drawer').scrollTop=0;$('#dx').focus()}
+function closeD(){$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');lastFocus&&lastFocus.focus&&lastFocus.focus()}
+
+/* ---------- study ---------- */
+let sm='Actions',qz=null,fc=0,flip=false;
+const modes=['Actions','Attachments','Exercises','Flashcards'];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function newQ(){
+ if(sm==='Exercises'){const e=shuf(E)[0],ans=byM[e.pr[0]];const wrong=shuf(M.filter(m=>![...e.pr,...e.st].includes(m.id))).slice(0,3);
+  qz={q:`Which muscle is a prime mover in <i>${e.n}</i>?`,body:e.pat,ans:ans.id,opts:shuf([ans,...wrong]),tip:`Prime movers: ${e.pr.map(i=>byM[i].n).join(', ')}.`,done:false};return}
+ const m=shuf(M)[0],same=M.filter(x=>x.id!==m.id&&x.r===m.r),other=M.filter(x=>x.id!==m.id&&x.r!==m.r);
+ const wrong=shuf(same).slice(0,2).concat(shuf(other)).slice(0,3);
+ qz={q:'Which muscle is this?',body:sm==='Actions'?list(m.a):`<b>Origin:</b> ${m.o}<br><b>Insertion:</b> ${m.i}`,ans:m.id,opts:shuf([m,...wrong]),tip:m.cue,done:false}}
+function renderS(){$('#smode').innerHTML=modes.map(r=>`<button class="pill" data-sm="${r}" aria-pressed="${r===sm}">${r}</button>`).join('');
+ const k=sm,sc=store[k]||{c:0,t:0};
+ if(sm==='Flashcards'){const m=M[fc%M.length];
+  $('#sbox').innerHTML=`<div class="flash" id="flip" role="button" tabindex="0" aria-label="Flip card">${flip?`<h3>${m.n}</h3><dl style="text-align:left"><dt>Origin</dt><dd>${m.o}</dd><dt>Insertion</dt><dd>${m.i}</dd><dt>Actions</dt><dd>${m.a.join('; ')}</dd></dl>`:`<div class="lbl">${m.r}</div><h2>${m.n}</h2><p style="color:var(--mute)">Tap to reveal attachments and actions</p>`}</div>
+  <div class="row"><button class="btn ghost" id="fprev">Previous</button><button class="btn" id="fnext">Next card</button><span style="color:var(--mute)">${fc%M.length+1} / ${M.length}</span></div>`;return}
+ if(!qz)newQ();
+ $('#sbox').innerHTML=`<span class="score">${sc.c} / ${sc.t} correct</span><div class="lbl">${sm} quiz</div><div class="q">${qz.q}</div>
+ <div class="flag g">${qz.body}</div>
+ <div class="opts">${qz.opts.map((o,i)=>`<button class="opt${qz.done?(o.id===qz.ans?' ok':(o.id===qz.pick?' no':'')):''}" data-o="${o.id}" ${qz.done?'disabled':''}><b>${'ABCD'[i]}</b>&nbsp; ${o.n}</button>`).join('')}</div>
+ ${qz.done?`<div class="flag ${qz.pick===qz.ans?'g':'r'}"><b>${qz.pick===qz.ans?'Correct':'Not quite — '+byM[qz.ans].n}</b>${qz.tip}</div>`:''}
+ <div class="row"><button class="btn" id="qnext">${qz.done?'Next question':'Skip'}</button><button class="btn ghost" id="qreset">Reset score</button></div>`}
+
+/* ---------- search ---------- */
+const idx=[...M.map(x=>({t:'Muscle',n:x.n,k:'m',id:x.id,s:(x.n+' '+x.a.join(' ')+' '+x.r+' '+x.o+' '+x.i).toLowerCase()})),
+ ...E.map(x=>({t:x.app+' exercise',n:x.n,k:'e',id:x.id,s:(x.n+' '+x.pat+' '+x.cp.join(' ')).toLowerCase()})),
+ ...P.map((x,i)=>({t:'Posture',n:x.n,k:'p',id:i,s:(x.n+' '+x.d).toLowerCase()}))];
+$('#q').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase(),r=$('#res');
+ if(!v){r.classList.remove('on');return}
+ const hits=idx.filter(x=>v.split(/\s+/).every(w=>x.s.includes(w))).slice(0,10);
+ r.innerHTML=hits.length?hits.map(h=>`<button data-${h.k==='p'?'p2':h.k}="${h.id}"><span>${h.n}</span><small>${h.t}</small></button>`).join(''):'<div class="empty">No matches</div>';
+ r.classList.add('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeD();$('#res').classList.remove('on')}
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches('.lm,#flip')){e.preventDefault();e.target.click()}});
+
+/* ---------- events & routing ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-s],#flip');
+ if(!e.target.closest('.srch'))$('#res').classList.remove('on');if(!t)return;const d=t.dataset;
+ if(d.m){$('#res').classList.remove('on');openM(d.m)}
+ else if(d.e){$('#res').classList.remove('on');openE(d.e)}
+ else if(d.p2!==undefined){closeD();$('#res').classList.remove('on');location.hash='observe';pi=+d.p2;renderObs();morph(P[pi].pt);scrollTo({top:0})}
+ else if(d.p!==undefined){pi=+d.p;renderObs();morph(P[pi].pt)}
+ else if(d.s!==undefined){si=+d.s;renderObs()}
+ else if(d.mr){mr=d.mr;renderM()}else if(d.ea){ea=d.ea;renderE()}
+ else if(d.sm){sm=d.sm;qz=null;flip=false;renderS()}
+ else if(d.o&&qz&&!qz.done){qz.done=true;qz.pick=d.o;const s=store[sm]||{c:0,t:0};s.t++;if(d.o===qz.ans)s.c++;store[sm]=s;save();renderS()}
+ else if(t.id==='qnext'){newQ();renderS()}else if(t.id==='qreset'){store[sm]={c:0,t:0};save();renderS()}
+ else if(t.id==='flip'){flip=!flip;renderS()}
+ else if(t.id==='fnext'){fc++;flip=false;renderS()}else if(t.id==='fprev'){fc=(fc+M.length-1)%M.length;flip=false;renderS()}
+ else if(t.id==='dx'){closeD()}});
+$('#scrim').addEventListener('click',closeD);
+const views=['observe','muscles','exercises','study'];
+function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'observe';
+ views.forEach(x=>{document.getElementById(x).hidden=x!==v});
+ document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+addEventListener('hashchange',()=>{route();scrollTo({top:0})});
+route();renderObs();renderM();renderE();renderS();
+}
+</script>
+</body>
+</html>
